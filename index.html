@@ -647,9 +647,9 @@ a { color: inherit; text-decoration: none; }
           <p><strong>Primeira turma · Early access</strong><br>Você entra agora com as aulas iniciais e acompanha novas liberações semanalmente.</p>
         </div>
 
-        <div class="price">R$ <span class="count-num" id="countPrice">0</span><span>/ano</span></div>
-        <p class="price-note">Ou 12x de R$ 29 no cartão</p>
-        <p class="body-sm">Investimento anual para participar desde o início da formação.</p>
+        <div class="price">R$ <span class="count-num" id="countPrice">0,00</span><span>/ano à vista</span></div>
+        <p class="price-note">Ou 12x de R$ 30,72 no cartão</p>
+        <p class="body-sm">Plano Fundamentos é a formação inicial da Academia Invictus para homens cristãos que querem base sólida em teologia, devoção e masculinidade bíblica, com aulas curtas e novos conteúdos semanais.</p>
 
         <ul class="checklist-v3">
           <li class="wave-item">Curso Básico de Teologia Cristã</li>
@@ -728,7 +728,7 @@ a { color: inherit; text-decoration: none; }
   </footer>
 
   <div class="sticky-bar" id="stickyBar">
-    <div class="price-sm">R$ 297<span>/ano · 1ª turma</span></div>
+    <div class="price-sm">R$ 297,00<span>/ano à vista · 1ª turma</span></div>
     <a href="https://pay.hotmart.com/E99780186H" class="btn btn-primary">Entrar agora</a>
   </div>
 
@@ -801,6 +801,10 @@ a { color: inherit; text-decoration: none; }
   const countEl = document.getElementById('countPrice');
   if (countEl) {
     const target = 297;
+    const currencyFormatter = new Intl.NumberFormat('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
     let counted = false;
     const pricingCard = document.getElementById('pricingCard');
     if (pricingCard) {
@@ -815,12 +819,12 @@ a { color: inherit; text-decoration: none; }
         let step = 0;
         const timer = setInterval(function() {
           step++;
-          current = Math.round(increment * step);
+          current = increment * step;
           if (current >= target) {
             current = target;
             clearInterval(timer);
           }
-          countEl.textContent = current;
+          countEl.textContent = currencyFormatter.format(current);
         }, interval);
       }
 
